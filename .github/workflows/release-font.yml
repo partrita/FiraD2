@@ -21,6 +21,8 @@ jobs:
           sudo apt-get install -y fontforge python3-fontforge wget unzip
 
       - name: Download required font assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Create assets directories
           mkdir -p assets/{en_font,ko_font,en_nerd_font,built_fonts}
@@ -31,11 +33,9 @@ jobs:
           unzip -j Fira_Code_v6.2.zip "ttf/*" -d assets/en_font/
           rm Fira_Code_v6.2.zip
           
-          # Download D2Coding fonts
+          # Download D2Coding fonts (latest release from naver/d2-coding-font)
           echo "Downloading D2Coding fonts..."
-          wget -q https://github.com/naver/d2codingfont/releases/download/VER1.3.2/D2Coding-Ver1.3.2-20180524.zip
-          unzip -j D2Coding-Ver1.3.2-20180524.zip "D2Coding/*.ttf" -d assets/ko_font/
-          rm D2Coding-Ver1.3.2-20180524.zip
+          python3 scripts/build.py download
           
           # Download FiraCode NerdFont
           echo "Downloading FiraCode NerdFont..."

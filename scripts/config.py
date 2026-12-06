@@ -22,6 +22,14 @@ KO_FONT_PATH: str = os.path.join(ASSETS_PATH, "ko_font")
 EN_NERD_FONT_PATH: str = os.path.join(ASSETS_PATH, "en_nerd_font")
 
 # =======================================
+#  폰트 소스 설정
+# =======================================
+D2CODING_REPO: str = "naver/d2-coding-font"
+D2CODING_LATEST_RELEASE_API: str = (
+    f"https://api.github.com/repos/{D2CODING_REPO}/releases/latest"
+)
+
+# =======================================
 #  폰트 설정
 # =======================================
 KOREAN_FONT_WIDTH: int = 1000

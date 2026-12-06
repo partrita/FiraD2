@@ -7,7 +7,9 @@
 
 import os
 import sys
+import tempfile
 import unittest
+import zipfile
 
 # 현재 스크립트 디렉터리를 Python 경로에 추가
 sys.path.insert(0, os.path.dirname(__file__))
@@ -179,6 +181,54 @@ class TestFontBuildProcess(unittest.TestCase):
                 
         except Exception as e:
             self.fail(f"출력 디렉터리 생성 테스트 실패: {e}")
+
+    def test_d2coding_asset_selection_and_extraction(self):
+        """D2Coding 릴리즈 에셋 선택 및 ZIP 추출/기존 파일 교체 테스트"""
+        print("\n=== D2Coding 다운로드 헬퍼 테스트 ===")
+
+        from build import _extract_d2coding_ttfs, _select_d2coding_asset
+
+        release_data = {
+            "tag_name": "VER1.4.0",
+            "assets": [
+                {
+                    "name": "other-file.tar.gz",
+                    "browser_download_url": "https://example.com/other.tar.gz",
+                },
+                {
+                    "name": "D2Coding-Ver1.4.0-20261003.zip",
+                    "browser_download_url": "https://example.com/D2Coding-Ver1.4.0-20261003.zip",
+                },
+            ],
+        }
+        name, url = _select_d2coding_asset(release_data)
+        self.assertEqual(name, "D2Coding-Ver1.4.0-20261003.zip")
+        self.assertEqual(url, "https://example.com/D2Coding-Ver1.4.0-20261003.zip")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            zip_path = os.path.join(tmpdir, "D2Coding.zip")
+            dest_dir = os.path.join(tmpdir, "ko_font")
+            os.makedirs(dest_dir)
+            stale_file = os.path.join(dest_dir, "D2Coding-Regular-Ver1.3.2-20180524.ttf")
+            with open(stale_file, "wb") as f:
+                f.write(b"old")
+
+            with zipfile.ZipFile(zip_path, "w") as zf:
+                zf.writestr("D2Coding/D2Coding-Regular-Ver1.4.0.ttf", b"new-regular")
+                zf.writestr("D2Coding/D2Coding-Bold-Ver1.4.0.ttf", b"new-bold")
+                zf.writestr("D2CodingLigature/D2Coding-Regular-Ligature.ttf", b"ligature")
+                zf.writestr("D2CodingAll/D2CodingAll.ttc", b"ttc")
+
+            extracted = _extract_d2coding_ttfs(zip_path, dest_dir)
+            self.assertEqual(
+                sorted(extracted),
+                ["D2Coding-Bold-Ver1.4.0.ttf", "D2Coding-Regular-Ver1.4.0.ttf"],
+            )
+            self.assertFalse(os.path.exists(stale_file))
+            self.assertEqual(
+                sorted(os.listdir(dest_dir)),
+                ["D2Coding-Bold-Ver1.4.0.ttf", "D2Coding-Regular-Ver1.4.0.ttf"],
+            )
 
 
 def run_detailed_analysis():

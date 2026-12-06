@@ -117,9 +117,13 @@ pip3 install fontforge-python
 git clone https://github.com/partrita/FiraD2.git
 cd FiraD2
 
-# Download required font assets (you'll need to do this manually)
+# Download required font assets
+# - Automatically download the latest D2Coding release:
+python3 scripts/build.py download
+
+# Other font assets (download manually if needed):
 # - FiraCode: https://github.com/tonsky/FiraCode/releases
-# - D2Coding: https://github.com/naver/d2codingfont/releases  
+# - D2Coding (manual): https://github.com/naver/d2-coding-font/releases
 # - FiraCode NerdFont: https://github.com/ryanoasis/nerd-fonts/releases
 
 # Extract fonts to assets/ directories:
@@ -138,6 +142,7 @@ python3 scripts/build.py clean
 
 | Command | Description |
 |---------|-------------|
+| `python scripts/build.py download` | Download latest D2Coding release from `naver/d2-coding-font` |
 | `python scripts/build.py build` | Build fonts from existing assets |
 | `python scripts/build.py test` | Test font building process |
 | `python scripts/build.py clean` | Clean generated files |
@@ -224,7 +229,7 @@ This project is licensed under the [SIL Open Font License 1.1](LICENSE).
 ## 🙏 Acknowledgments
 
 - [FiraCode](https://github.com/tonsky/FiraCode) by Nikita Prokopov
-- [D2Coding](https://github.com/naver/d2codingfont) by NAVER
+- [D2Coding](https://github.com/naver/d2-coding-font) by NAVER
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) project
 
 ---

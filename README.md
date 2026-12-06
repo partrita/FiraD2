@@ -119,9 +119,13 @@ pip3 install fontforge-python
 git clone https://github.com/partrita/FiraD2.git
 cd FiraD2
 
-# 필요한 글꼴 에셋 다운로드 (수동으로 진행해야 합니다)
+# 필요한 글꼴 에셋 다운로드
+# - D2Coding 최신 버전 자동 다운로드:
+python3 scripts/build.py download
+
+# 그 외 글꼴 에셋 (수동으로 진행해야 합니다):
 # - FiraCode: https://github.com/tonsky/FiraCode/releases
-# - D2Coding: https://github.com/naver/d2codingfont/releases
+# - D2Coding (수동): https://github.com/naver/d2-coding-font/releases
 # - FiraCode NerdFont: https://github.com/ryanoasis/nerd-fonts/releases
 
 # assets/ 디렉토리에 글꼴 압축 해제:
@@ -140,6 +144,7 @@ python3 scripts/build.py clean
 
 | 명령어 | 설명 |
 |---------|-------------|
+| `python scripts/build.py download` | `naver/d2-coding-font` 최신 릴리즈에서 D2Coding 다운로드 |
 | `python scripts/build.py build` | 기존 에셋으로 글꼴 빌드 |
 | `python scripts/build.py test` | 글꼴 빌드 과정 테스트 |
 | `python scripts/build.py clean` | 생성된 파일 정리 |
@@ -226,7 +231,7 @@ code, pre {
 ## 🙏 감사
 
 - [FiraCode](https://github.com/tonsky/FiraCode) - Nikita Prokopov
-- [D2Coding](https://github.com/naver/d2codingfont) - NAVER
+- [D2Coding](https://github.com/naver/d2-coding-font) - NAVER
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 프로젝트
 
 ---
