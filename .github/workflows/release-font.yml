@@ -30,7 +30,7 @@ jobs:
           # Download FiraCode fonts
           echo "Downloading FiraCode fonts..."
           wget -q https://github.com/tonsky/FiraCode/releases/download/6.2/Fira_Code_v6.2.zip
-          unzip -j Fira_Code_v6.2.zip "ttf/*" -d assets/en_font/
+          unzip -o -j Fira_Code_v6.2.zip "ttf/*" -d assets/en_font/
           rm Fira_Code_v6.2.zip
           
           # Download D2Coding fonts (latest release from naver/d2-coding-font)
@@ -40,7 +40,7 @@ jobs:
           # Download FiraCode NerdFont
           echo "Downloading FiraCode NerdFont..."
           wget -q https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/FiraCode.zip
-          unzip -j FiraCode.zip "*.ttf" -d assets/en_nerd_font/
+          unzip -o -j FiraCode.zip "*.ttf" -d assets/en_nerd_font/
           rm FiraCode.zip
           
           echo "Assets downloaded successfully"

@@ -1,7 +1,5 @@
 # FiraD2 - 한글을 지원하는 FiraCode
 
-[English](README_en.md) | [한국어](README_ko.md)
-
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/partrita/FiraD2?style=flat-square)
 ![License](https://img.shields.io/github/license/partrita/FiraD2?style=flat-square)
 ![Build Status](https://img.shields.io/github/actions/workflow/status/partrita/FiraD2/release-font.yml?style=flat-square)
@@ -70,7 +68,7 @@ cd FiraD2
 # Nix 개발 환경 진입
 nix develop
 
-# 글꼴 빌드 (에셋 자동 다운로드)
+# 글꼴 빌드
 python scripts/build.py build
 
 # 완료 후 종료
@@ -188,7 +186,8 @@ code, pre {
 
 - `KOREAN_FONT_WIDTH`: 한글 문자 너비
 - `ENGLISH_FONT_WIDTH`: 영문 문자 너비
-- `TARGET_EM`: 글꼴 스케일링을 위한 Target em 크기
+- `ENGLISH_FONT_NF_WIDTH`: Nerd Font 영문 문자 너비
+- `D2CODING_REPO` / `D2CODING_LATEST_RELEASE_API`: D2Coding 릴리즈 소스 설정
 - 글꼴 소스 경로 및 출력 디렉토리
 
 ## 🤝 기여하기
