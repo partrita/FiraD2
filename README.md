@@ -18,6 +18,8 @@
 
 [Releases](https://github.com/partrita/FiraD2/releases) 페이지에서 최신 글꼴을 다운로드하세요.
 
+- [최신 릴리스 다운로드 (v1.0.4)](https://github.com/partrita/FiraD2/releases/latest)
+
 ### 글꼴 버전 설명
 
 | 파일 | 설명 | 추천 환경 |
